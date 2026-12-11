@@ -133,6 +133,20 @@ static void testHotspotPassword() {
     for (size_t i = 0; i < HOTSPOT_PASSWORD_LENGTH; i++) CHECK(strchr("0o1li", b[i]) == nullptr);
 }
 
+static void testWifiQrText() {
+    char out[80];
+    CHECK(wifiQrText("GlucoCube-Setup", "abcd2345wxyz", out, sizeof out));
+    CHECK(strcmp(out, "WIFI:T:WPA;S:GlucoCube-Setup;P:abcd2345wxyz;;") == 0);
+    CHECK(wifiQrText("n", "a;b:c,d\\e\"f", out, sizeof out));
+    CHECK(strcmp(out, "WIFI:T:WPA;S:n;P:a\\;b\\:c\\,d\\\\e\\\"f;;") == 0);
+    // The longest hotspot password, every character escaped, still fits a version 4 code.
+    CHECK(wifiQrText("GlucoCube-Setup", ";;;;;;;;;;;;;;;;", out, sizeof out));
+    CHECK(strlen(out) <= 78);
+    char small[20];
+    CHECK(!wifiQrText("GlucoCube-Setup", "abcd2345wxyz", small, sizeof small));
+    CHECK(small[0] == '\0');
+}
+
 static void testPasswordRules() {
     CHECK(plainText("correct horse", ADMIN_PASSWORD_MIN, ADMIN_PASSWORD_MAX));
     CHECK(plainText("1234567890", ADMIN_PASSWORD_MIN, ADMIN_PASSWORD_MAX));
@@ -250,6 +264,7 @@ int main() {
     testFutureReadings();
     testHotspotPassword();
     testPasswordRules();
+    testWifiQrText();
     testWebGuard();
     testTimezones();
     testTokenHeader();

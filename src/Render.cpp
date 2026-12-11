@@ -1,6 +1,8 @@
 #include "Render.h"
 
 #include <math.h>
+#include <qrcode.h>
+#include <string.h>
 
 namespace {
 
@@ -319,6 +321,38 @@ void drawMessage(Band& b, const ScreenState& s, uint16_t titleColor) {
     b.textCentered(u8g2_font_helvB12_tf, W / 2, 190, s.line3, YELLOW);
 }
 
+// Version 3 (29 modules) holds 53 bytes and version 4 (33 modules) holds 78, at the lowest error
+// correction. The library does not check the length itself.
+constexpr size_t QR_V3_BYTES = 53;
+constexpr size_t QR_V4_BYTES = 78;
+
+// The setup screen with a code to scan: title, code on a white square, then how to join by hand.
+void drawQrMessage(Band& b, const ScreenState& s, uint16_t titleColor) {
+    b.textCentered(u8g2_font_helvB14_tf, W / 2, 18, s.title, titleColor);
+
+    const size_t len = strlen(s.qr);
+    if (len <= QR_V4_BYTES) {
+        const uint8_t version = len <= QR_V3_BYTES ? 3 : 4;
+        uint8_t data[137];  // qrcode_getBufferSize(4)
+        QRCode qr;
+        qrcode_initText(&qr, data, version, ECC_LOW, s.qr);
+        constexpr int16_t BOX = 165, BOX_TOP = 24;
+        const int16_t scale = BOX / (qr.size + 4);  // at least two white modules on every side
+        const int16_t left = (W - qr.size * scale) / 2;
+        const int16_t top = BOX_TOP + (BOX - qr.size * scale) / 2;
+        b.fillRect((W - BOX) / 2, BOX_TOP, BOX, BOX, WHITE);
+        for (uint8_t y = 0; y < qr.size; y++) {
+            for (uint8_t x = 0; x < qr.size; x++) {
+                if (qrcode_getModule(&qr, x, y)) b.fillRect(left + x * scale, top + y * scale, scale, scale, BLACK);
+            }
+        }
+    }
+
+    b.textCentered(u8g2_font_helvR10_tf, W / 2, 202, s.line1, WHITE);
+    b.textCentered(u8g2_font_helvB14_tf, W / 2, 220, s.line2, WHITE);
+    b.textCentered(u8g2_font_helvR10_tf, W / 2, 236, s.line3, YELLOW);
+}
+
 }  // namespace
 
 void renderBand(Adafruit_GFX& gfx, U8G2_FOR_ADAFRUIT_GFX& u8, int16_t bandTop, const ScreenState& s) {
@@ -330,14 +364,22 @@ void renderBand(Adafruit_GFX& gfx, U8G2_FOR_ADAFRUIT_GFX& u8, int16_t bandTop, c
 
     switch (s.mode) {
         case ScreenMode::Setup:
-            drawMessage(b, s, GREEN);
+            if (*s.qr) {
+                drawQrMessage(b, s, GREEN);
+            } else {
+                drawMessage(b, s, GREEN);
+            }
             break;
         case ScreenMode::Connecting:
         case ScreenMode::Waiting:
             drawMessage(b, s, WHITE);
             break;
         case ScreenMode::Error:
-            drawMessage(b, s, ORANGE);
+            if (*s.qr) {
+                drawQrMessage(b, s, ORANGE);
+            } else {
+                drawMessage(b, s, ORANGE);
+            }
             break;
         case ScreenMode::Glucose:
             if (s.readings == nullptr || s.readings->empty()) {

@@ -34,6 +34,8 @@ struct ScreenState {
     const char* line1 = "";
     const char* line2 = "";
     const char* line3 = "";
+    // Setup / Error: when set, a QR code of this text is drawn, with line1 to line3 under it.
+    const char* qr = "";
 };
 
 void renderBand(Adafruit_GFX& gfx, U8G2_FOR_ADAFRUIT_GFX& u8, int16_t bandTop, const ScreenState& s);

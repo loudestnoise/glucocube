@@ -26,7 +26,8 @@ static void writePpm(const char* path, const std::vector<uint16_t>& px) {
 static void render(const char* name, const ScreenState& s) {
     std::vector<uint16_t> screen(240 * 240);
     GFXcanvas16 band(240, BAND_H);
-    U8G2_FOR_ADAFRUIT_GFX u8;
+    // Static, like the firmware's: the library leaves some fields unset, and they must start at zero.
+    static U8G2_FOR_ADAFRUIT_GFX u8;
     for (int top = 0; top < 240; top += BAND_H) {
         renderBand(band, u8, top, s);
         for (int y = 0; y < BAND_H && top + y < 240; y++) {
@@ -112,10 +113,16 @@ int main() {
     s.mode = ScreenMode::Setup;
     s.clockValid = false;
     s.title = "Welcome to GlucoCube";
-    s.line1 = "Join WiFi \"GlucoCube-Setup\"";
-    s.line2 = "Password: glucocube";
+    s.line1 = "WiFi: GlucoCube-Setup";
+    s.line2 = "abcd2345wxyz";
     s.line3 = "http://192.168.4.1";
+    s.qr = "WIFI:T:WPA;S:GlucoCube-Setup;P:abcd2345wxyz;;";
     render("09-setup", s);
+    s.mode = ScreenMode::Error;
+    s.title = "Can't join WiFi";
+    s.line2 = "a;b:c,d\\e\"f;g:h,";
+    s.qr = "WIFI:T:WPA;S:GlucoCube-Setup;P:a\\;b\\:c\\,d\\\\e\\\"f\\;g\\:h\\,;;";
+    render("17-hotspot-long", s);
 
     s = base(nullptr);
     s.mode = ScreenMode::Error;

@@ -27,6 +27,7 @@ ScreenState screen;
 String ipText;
 String line1Text;
 String hotspotText;
+char hotspotQr[80];
 nightscout::Result lastResult = nightscout::Result::Ok;
 bool haveResult = false;
 bool credentialsRejected = false;   // stop polling until the settings change, instead of hammering the site
@@ -104,13 +105,16 @@ void showMessage(ScreenMode mode, const char* title, const char* l1, const char*
     screen.line1 = l1;
     screen.line2 = l2;
     screen.line3 = l3;
+    screen.qr = "";
     dirty = true;
 }
 
 // How to get onto the setup hotspot, for the screens shown while it is open.
 void showHotspot(ScreenMode mode, const char* title) {
-    hotspotText = String("Password: ") + settings.hotspotPassword;
-    showMessage(mode, title, "Join WiFi \"GlucoCube-Setup\"", hotspotText.c_str(), "http://192.168.4.1");
+    hotspotText = settings.hotspotPassword;
+    showMessage(mode, title, "WiFi: GlucoCube-Setup", hotspotText.c_str(), "http://192.168.4.1");
+    // Without room for it (it always fits today) the screen is simply drawn without a code.
+    if (wifiQrText(portal::SETUP_SSID, hotspotText.c_str(), hotspotQr, sizeof hotspotQr)) screen.qr = hotspotQr;
 }
 
 void startSetup() {
@@ -203,6 +207,7 @@ bool watchWifi() {
                 portal::stopHotspot();
                 if (!readings.empty()) {
                     screen.mode = ScreenMode::Glucose;
+                    screen.qr = "";
                     dirty = true;
                 } else {
                     showMessage(ScreenMode::Waiting, "WiFi is back", line1Text.c_str(), "Settings at", ipText.c_str());
@@ -247,6 +252,8 @@ void updateClockFields() {
 }
 
 uint8_t scheduledBrightness() {
+    // A code that someone is meant to scan must be readable, also at night.
+    if (*screen.qr) return settings.brightness > 50 ? settings.brightness : 50;
     if (settings.nightDim && screen.clockValid &&
         inDailyWindow(screen.hour * 60 + screen.minute, settings.nightStart, settings.nightEnd)) {
         return settings.nightBrightness;

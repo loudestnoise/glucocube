@@ -44,9 +44,9 @@ The clock restarts into GlucoCube. It leaves your WiFi for now, because GlucoCub
 
 The screen shows **Welcome to GlucoCube**:
 
-![The GlucoCube setup screen: join the GlucoCube-Setup WiFi and open http://192.168.4.1](screens/09-setup.png)
+![The GlucoCube setup screen: a QR code to join GlucoCube-Setup, with its password and http://192.168.4.1 underneath](screens/09-setup.png)
 
-1. On your phone, join the WiFi network **GlucoCube-Setup** (the clock shows its password). The settings page usually opens by itself. If it doesn't, open `http://192.168.4.1`.
+1. Point your phone's camera at the QR code and join **GlucoCube-Setup**. Or join it by hand with the password shown under the code (yours differs from the picture). The settings page usually opens by itself. If it doesn't, open `http://192.168.4.1`.
 2. Choose your WiFi network and enter its password.
 3. Enter your site address (`https://example.com`, with no path) and the API token.
 4. Choose a **settings password** (required, at least 10 characters).

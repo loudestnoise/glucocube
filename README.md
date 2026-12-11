@@ -53,9 +53,9 @@ Then upload through the clock's stock update page. These clocks ship with differ
 
 ## Setting up
 
-The clock shows **Welcome to GlucoCube** and the steps to follow.
+The clock shows **Welcome to GlucoCube** with a QR code, the hotspot's name and password, and the setup address.
 
-1. On a phone, join the WiFi network **GlucoCube-Setup** with the password shown on the clock's screen. The settings page usually opens by itself. If it doesn't, open `http://192.168.4.1`.
+1. Point your phone's camera at the QR code to join the WiFi network **GlucoCube-Setup**. Or join it by hand with the password under the code. The settings page usually opens by itself. If it doesn't, open `http://192.168.4.1`.
 2. Choose your WiFi network and enter its password.
 3. Enter your site address (`https://example.com`, with no path) and the API token.
 4. Choose a **settings password** (required, at least 10 characters). The **hotspot password** can stay as it is: each clock makes its own.
@@ -68,7 +68,7 @@ Once on your WiFi, the clock shows its address while it starts. It also answers 
 - **Settings:** open the clock's address. Brightness and night dimming apply as soon as you change them; other changes restart the clock. Changing the WiFi name or the site clears the saved WiFi password or token, so enter the new one.
 - **Updates:** use **Update firmware** at the bottom of the settings page, with a `.bin` or `.bin.gz`. Your settings are kept.
 - **Starting over:** **Erase all settings** at the bottom of the settings page returns the clock to first-time setup.
-- **WiFi trouble:** while offline, the clock tries to rejoin every minute. After 3 minutes it also opens **GlucoCube-Setup** so you can fix the settings, and closes it when WiFi returns. It pauses the retries while a device is connected to the hotspot.
+- **WiFi trouble:** while offline, the clock tries to rejoin every minute. After 3 minutes it also opens **GlucoCube-Setup**, with its QR code on the screen, so you can fix the settings, and closes it when WiFi returns. It pauses the retries while a device is connected to the hotspot.
 - **Token refused:** the clock stops asking until you save the settings again or restart it.
 
 ## Privacy and security
@@ -77,7 +77,7 @@ Once on your WiFi, the clock shows its address while it starts. It also answers 
 - The connection to your glucose site is encrypted and checked against the Let's Encrypt (ISRG) root certificates.
 - The settings page and firmware updates need the settings password on your WiFi. It travels unencrypted on that network. After a wrong password, the clock pauses before checking another, and for longer after several in a row (up to about a minute).
 - The clock refuses requests that come from other web pages or arrive under another host name. Reach it by IP address or its `.local` name.
-- The **GlucoCube-Setup** hotspot does not ask for the settings password, so a forgotten one can be replaced there. Its WiFi password is random, made by each clock, and shown only on the clock's screen: anyone who can read the screen while the hotspot is open can change the settings and the firmware. A clock still using the old shared password `glucocube` replaces it the next time the hotspot opens.
+- The **GlucoCube-Setup** hotspot does not ask for the settings password, so a forgotten one can be replaced there. Its WiFi password is random, made by each clock, and shown only on the clock's screen, as text and as a QR code: anyone who can see the screen while the hotspot is open can change the settings and the firmware. Don't share a photo of that screen. While it shows the code, the screen stays at least 50% bright, even at night. A clock still using the old shared password `glucocube` replaces it the next time the hotspot opens.
 - A clock whose saved settings have no settings password (from an older version) starts in setup mode until one is set.
 - Firmware updates are not signed, so only upload files you trust.
 
@@ -140,7 +140,7 @@ The wiring diagram, test checklist and full recovery steps are in [docs/DEV-TEST
 - [vortecguy/glucocube](https://github.com/vortecguy/glucocube), the project this is forked from.
 - Pin map and stock-firmware notes from [smartclock-oss](https://github.com/michaeldale/smartclock-oss) and [smalltv-mod](https://github.com/giovi321/smalltv-mod).
 - Inspired by [Nightscout Clock](https://github.com/ktomy/nightscout-clock) for the Ulanzi TC001.
-- Built with Adafruit GFX, Adafruit ST7789, U8g2 for Adafruit GFX and ArduinoJson, on the ESP8266 Arduino core. Their copyrights and licenses, and those of the fonts, are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Built with Adafruit GFX, Adafruit ST7789, U8g2 for Adafruit GFX, ArduinoJson and Richard Moore's QRCode, on the ESP8266 Arduino core. Their copyrights and licenses, and those of the fonts, are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

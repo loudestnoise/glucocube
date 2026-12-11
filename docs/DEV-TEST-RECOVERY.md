@@ -101,7 +101,7 @@ Run these on DEV for each candidate build, and note the results in the [logbook]
 |---|---|---|---|
 | T1 | Boots | Power on | "Welcome to GlucoCube" (first install) or the glucose screen within a few seconds |
 | T2 | Colours and position | Compare with `docs/screens/` | Right colours, right way up, nothing cut off at an edge |
-| T3 | Setup hotspot | Phone WiFi list | **GlucoCube-Setup** appears; it asks for the password on the screen; joining it opens the settings page |
+| T3 | Setup hotspot | Phone WiFi list | **GlucoCube-Setup** appears; scanning the QR code joins it, as does typing the password on the screen; joining opens the settings page. Forget the network on the phone before testing the code |
 | T4 | Join WiFi | Save settings | The screen shows the IP address; `http://glucocube-<chip id>.local` opens the page |
 | T5 | Clock | Compare with your phone | Correct time zone and 12/24-hour format |
 | T6 | Glucose site | Enter the site address and token | The value and arrow match your CGM app within 5 minutes |

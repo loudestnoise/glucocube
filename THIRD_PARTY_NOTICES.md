@@ -10,6 +10,7 @@ GlucoCube's own code is MIT licensed (see [LICENSE](LICENSE)). The firmware file
 | [Adafruit ST7735 and ST7789 Library](https://github.com/adafruit/Adafruit-ST7735-Library) | 1.12.0 | Limor Fried/Ladyada for Adafruit Industries | MIT | [Adafruit-ST7735-ST7789.txt](LICENSES/Adafruit-ST7735-ST7789.txt) |
 | [U8g2 for Adafruit GFX](https://github.com/olikraus/U8g2_for_Adafruit_GFX) | 1.8.0 | © 2018 olikraus | BSD 2-Clause | [U8g2-for-Adafruit-GFX-and-X11-fonts.txt](LICENSES/U8g2-for-Adafruit-GFX-and-X11-fonts.txt) |
 | [ArduinoJson](https://arduinojson.org/) | 7.4.3 | © 2014-2026 Benoit Blanchon | MIT | [ArduinoJson.txt](LICENSES/ArduinoJson.txt) |
+| [QRCode](https://github.com/ricmoo/QRCode) (copy in `lib/QRCode`, one change) | 0.0.1 | © 2017 Richard Moore | MIT | [QRCode.txt](LICENSES/QRCode.txt) |
 
 ## Fonts (through U8g2)
 

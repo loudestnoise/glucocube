@@ -26,6 +26,28 @@ void makeHotspotPassword(char* out, RandomByte randomByte) {
     out[HOTSPOT_PASSWORD_LENGTH] = '\0';
 }
 
+// The text a phone's camera reads to join a WPA2 network: WIFI:T:WPA;S:name;P:password;; with a
+// backslash before the characters that format treats specially. False if it does not fit in `out`.
+inline bool wifiQrText(const char* ssid, const char* password, char* out, size_t outLen) {
+    size_t n = 0;
+    auto put = [&](const char* s, bool escape) {
+        for (; *s != '\0'; s++) {
+            const char c = *s;
+            if (escape && (c == '\\' || c == ';' || c == ',' || c == ':' || c == '"')) {
+                if (n + 1 >= outLen) return false;
+                out[n++] = '\\';
+            }
+            if (n + 1 >= outLen) return false;
+            out[n++] = c;
+        }
+        return true;
+    };
+    const bool ok = outLen > 0 && put("WIFI:T:WPA;S:", false) && put(ssid, true) && put(";P:", false) &&
+                    put(password, true) && put(";;", false);
+    if (outLen > 0) out[ok ? n : 0] = '\0';
+    return ok;
+}
+
 // 8 characters is the WPA2 minimum; 16 still fits on the screen. Printable ASCII only.
 inline bool hotspotPasswordValid(const char* s) {
     if (s == nullptr) return false;
