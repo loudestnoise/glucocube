@@ -36,20 +36,21 @@ Tested on the clock with Nocturne, and with Nightscout 15.0.9 using a `readable`
 
 ## Installing
 
-There are no prebuilt downloads for this fork, so [build it](#building) first:
+Download the firmware from the [latest release](https://github.com/loudestnoise/glucocube/releases/latest). No building needed. **Which file to use depends on what your clock is running now:**
 
-```sh
-gzip -9 -n -c .pio/build/weather_clock/firmware.bin > glucocube.bin.gz
-```
+| Your clock now | Download | Where to upload it |
+|---|---|---|
+| Stock firmware with a **JUZIPi "SD PRO"** page (update form on its main page) | `SDP_glucocube-<version>.bin` | The update form on the clock's main page |
+| Stock **"Smart Weather Clock"** firmware with an **ElegantOTA** page | `glucocube-<version>.bin.gz` | `http://<clock's IP>/update`; see the [install guide](docs/INSTALL-SMART-WEATHER-CLOCK.md) |
+| **GlucoCube** already | `glucocube-<version>.bin` | **Update firmware** on the settings page; your settings are kept |
 
 > **Back up the stock firmware first** if you might want it back. That needs a serial cable (see [Recovery](#recovery)). The USB-C port only supplies power, so a failed install can only be fixed over serial too.
 
-Then upload through the clock's stock update page. These clocks ship with different stock firmware:
+Notes:
 
-| Stock firmware | How to upload |
-|---|---|
-| **ElegantOTA** page at `http://<clock's IP>/update` | Choose `glucocube.bin.gz`. See the [install guide](docs/INSTALL-SMART-WEATHER-CLOCK.md). |
-| **JUZIPi "SD PRO"** (tested with v1.1.8): the update form is on its main page | The file name must start with `SDP` and end in `.bin`. Rename `glucocube.bin.gz` to `SDP_glucocube.bin`; the compressed content is accepted. The maker publishes [its stock firmware](https://github.com/JUZIPi-tech/SD_PRO). |
+- The two stock files are the same compressed firmware. Don't rename `SDP_...`: the SD PRO page only takes a name that starts with `SDP` and ends in `.bin`. If it refuses the file, try the name `SDP_glucocube.bin`.
+- The SD PRO method was tested with stock v1.1.8, whose maker publishes [that firmware](https://github.com/JUZIPi-tech/SD_PRO). The ElegantOTA steps come from the original project.
+- If your clock's update page looks like neither, stop: it may be a different model.
 
 ## Setting up
 

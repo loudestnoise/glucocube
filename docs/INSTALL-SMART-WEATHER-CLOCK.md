@@ -2,7 +2,7 @@
 
 This guide covers the unbranded ESP8266 desk clocks sold as **"Smart Weather Clock"** or **"Mini Clock"**. Each is a small cube with a 1.54" 240×240 colour screen, powered over USB-C. You can install GlucoCube on them from a browser, without opening the case.
 
-These steps and screenshots are for units whose stock firmware has an **ElegantOTA** update page. For JUZIPi "SD PRO" stock firmware, see [Installing in the README](../README.md#installing), then continue from [Step 3](#step-3-first-setup).
+These steps and screenshots are for units whose stock firmware has an **ElegantOTA** update page. For JUZIPi "SD PRO" stock firmware, upload `SDP_glucocube-<version>.bin` as described in [Installing in the README](../README.md#installing), then continue from [Step 3](#step-3-first-setup).
 
 > **Not a medical device.** GlucoCube can show old, delayed or missing data. Keep using your CGM app and its alarms. Never use the clock for treatment decisions.
 
@@ -12,7 +12,7 @@ These steps and screenshots are for units whose stock firmware has an **ElegantO
 
 - The clock, set up with its stock firmware and joined to your 2.4 GHz WiFi. Note the IP address it shows in the top-left corner of the screen.
 - A computer on the same WiFi.
-- The GlucoCube file, **`glucocube.bin.gz`**, which you [build yourself](../README.md#building) and compress with `gzip -9 -n -c .pio/build/weather_clock/firmware.bin > glucocube.bin.gz`. The stock update page only has room for about 550 KB, and the uncompressed `.bin` is bigger.
+- The GlucoCube file **`glucocube-<version>.bin.gz`** from the [latest release](https://github.com/loudestnoise/glucocube/releases/latest). Take the compressed `.gz` one: the stock update page only has room for about 550 KB, and the plain `.bin` is bigger.
 - A Nocturne or Nightscout site and an API token that can only read glucose. See [What you need](../README.md#what-you-need).
 
 ## Step 1: Check that you have the right clock
@@ -30,7 +30,7 @@ If the badge reads ESP32, or the update page looks different, stop. You have a d
 ## Step 2: Upload GlucoCube
 
 1. On the ElegantOTA page, leave **Firmware** selected.
-2. Click **Choose File** and pick `glucocube.bin.gz`. The upload starts as soon as you pick the file.
+2. Click **Choose File** and pick `glucocube-<version>.bin.gz`. The upload starts as soon as you pick the file.
 
    ![The upload in progress at 35 percent](img/install/03-uploading.jpg)
 
@@ -81,7 +81,7 @@ These clocks have no touch pad or button. Everything is set from the settings pa
 
 ## Updating GlucoCube later
 
-Open **Update firmware** at the bottom of the settings page, or `http://<clock's IP>/update`. Choose the new `.bin` or `.bin.gz` and click **Upload**. Your settings are kept.
+Open **Update firmware** at the bottom of the settings page, or `http://<clock's IP>/update`. Choose `glucocube-<version>.bin` from the [latest release](https://github.com/loudestnoise/glucocube/releases/latest) and click **Upload**. Your settings are kept.
 
 ![The GlucoCube firmware update page](img/install/08-glucocube-update-page.jpg)
 
