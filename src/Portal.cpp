@@ -35,8 +35,6 @@ String updateError;
 std::function<String()> status;
 std::function<void(int)> brightnessHook;
 
-// The settings password protects everything once the device is on the home network. On the setup
-// hotspot its own WiFi password does that job, so a forgotten settings password can be replaced.
 // The Host header of this request. Not the core's hostHeader(): that keeps the previous request's
 // value when a request has none. Check the length: the core empties a header between requests but
 // leaves its old characters.
@@ -45,6 +43,8 @@ String requestHost() {
     return host.length() ? host : String();
 }
 
+// The settings password protects everything once the device is on the home network. On the setup
+// hotspot its own WiFi password does that job, so a forgotten settings password can be replaced.
 bool addressedToUs() {
     const String host = requestHost();
     const String name = WiFi.hostname();
@@ -55,6 +55,14 @@ bool addressedToUs() {
 bool fromOwnPage() {
     const String& origin = server.header("Origin");  // check the length, as in requestHost()
     return originIsOwnPage(origin.length() ? origin.c_str() : "", requestHost().c_str());
+}
+
+// The right password also clears the count, so earlier typing mistakes cost nothing more.
+bool passwordAccepted() {
+    if (!server.authenticate("admin", settings.adminPassword.c_str())) return false;
+    wrongPasswordMs = 0;
+    wrongPasswords = 0;
+    return true;
 }
 
 // Slows down guessing: no password is checked for a while after a wrong one, and for longer after
@@ -94,7 +102,7 @@ bool allowed() {
         server.send(429, "text/plain", "Wrong password. Wait a moment and try again.");
         return false;
     }
-    if (server.authenticate("admin", settings.adminPassword.c_str())) return true;
+    if (passwordAccepted()) return true;
     if (server.hasHeader("Authorization")) {
         wrongPasswordMs = millis() | 1;
         if (wrongPasswords < 255) wrongPasswords++;
@@ -402,7 +410,7 @@ void updateUpload() {
         uploadAccepted = addressedToUs() && fromOwnPage() &&
                          (hotspot ||
                           (settings.adminPassword.length() != 0 && !waitingAfterWrongPassword() &&
-                           server.authenticate("admin", settings.adminPassword.c_str())));
+                           passwordAccepted()));
     }
     if (!uploadAccepted) return;  // the final handler answers
     if (up.status == UPLOAD_FILE_START) {
@@ -446,7 +454,12 @@ void startHotspot() {
         char own[HOTSPOT_PASSWORD_LENGTH + 1];
         makeHotspotPassword(own, [] { return (uint8_t)ESP.random(); });
         settings.hotspotPassword = own;
-        settings.save();
+        // Add it to what is stored: settings in use may hold a panel test or a brightness change
+        // that was never saved.
+        Settings stored;
+        stored.load();
+        stored.hotspotPassword = own;
+        stored.save();
     }
     WiFi.softAP(SETUP_SSID, settings.hotspotPassword.c_str());
     dns.start(53, "*", WiFi.softAPIP());
